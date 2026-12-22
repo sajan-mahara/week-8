@@ -1,0 +1,7 @@
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+export default function ProtectedRoute() {
+  const { user, checkingAuth } = useAuth();
+  if (checkingAuth) return <div className="center-screen">Checking your workspace…</div>;
+  return user ? <Outlet /> : <Navigate to="/login" replace />;
+}

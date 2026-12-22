@@ -1,0 +1,15 @@
+{
+  "info": {"name":"TaskFlow API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item":[
+    {"name":"Health","request":{"method":"GET","url":"http://localhost:5000/api/health"}},
+    {"name":"Sign up","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"taskflow123\"\n}"},"url":"http://localhost:5000/api/auth/signup"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"alex@example.com\",\n  \"password\": \"taskflow123\"\n}"},"url":"http://localhost:5000/api/auth/login"}},
+    {"name":"Current user","request":{"method":"GET","url":"http://localhost:5000/api/auth/me"}},
+    {"name":"Create task","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Prepare presentation\",\n  \"description\": \"Finish the slide deck\",\n  \"dueDate\": \"2027-01-15\"\n}"},"url":"http://localhost:5000/api/tasks"}},
+    {"name":"Get tasks","request":{"method":"GET","url":"http://localhost:5000/api/tasks"}},
+    {"name":"Update task (replace :id)","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Presentation revised\",\n  \"description\": \"Final slide review\",\n  \"dueDate\": \"2027-01-16\",\n  \"isCompleted\": false\n}"},"url":"http://localhost:5000/api/tasks/REPLACE_WITH_TASK_ID"}},
+    {"name":"Complete task (replace :id)","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"isCompleted\": true\n}"},"url":"http://localhost:5000/api/tasks/REPLACE_WITH_TASK_ID"}},
+    {"name":"Delete task (replace :id)","request":{"method":"DELETE","url":"http://localhost:5000/api/tasks/REPLACE_WITH_TASK_ID"}},
+    {"name":"Logout","request":{"method":"POST","url":"http://localhost:5000/api/auth/logout"}}
+  ]
+}
